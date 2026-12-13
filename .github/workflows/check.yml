@@ -1,0 +1,26 @@
+name: Check Rill
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  compiler:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test the compiler and assembly interpreter
+        run: python -I -S -B run.py --test
+      - name: Compare native output with CPython
+        if: runner.os == 'Linux'
+        run: python tests/native.py
