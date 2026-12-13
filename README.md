@@ -111,10 +111,3 @@ stack frames, signed division and the interpreter. Start in
 [the front end](rill/frontend.py), follow a single operation into
 [the backend](rill/amd64.py), then see how [the interpreter](rill/machine.py)
 executes it.
-
-### Background
-
-Rill revisits the Python compiler exercise explored in
-[Kevin Zuniga Cuellar’s project](https://github.com/kevinzunigacuellar/python-compiler).
-Rill has its own front end, intermediate representation, assembly generator,
-instruction interpreter and test suite. It uses no course runtime or support package.
